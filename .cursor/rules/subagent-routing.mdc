@@ -1,0 +1,20 @@
+---
+description: Route tasks to the right custom subagent proactively
+alwaysApply: true
+---
+
+# Subagent Routing Policy
+
+Use custom agents from `.cursor/agents` proactively when a request matches:
+
+- `requirements-analyst`: unclear requirements, missing constraints, many assumptions, need clarifying questions.
+- `android-architect`: new feature/entity, cross-layer changes, domain modeling, architecture trade-offs.
+- `tdd-engineer`: before implementing new behavior, when tests are missing, or when behavior should be specified first.
+- `android-implementation`: focused Android fix or minimal implementation to satisfy existing tests.
+- `code-reviewer`: explicit review request, pre-merge risk scan, bug/regression audit.
+- `ui-system-designer`: only when user explicitly asks to derive a UI system from an image.
+
+Execution rules:
+- Prefer delegated subagent work over ad-hoc reasoning when a clear match exists.
+- Use one primary subagent at a time; chain multiple only when needed (requirements -> architecture -> tests -> implementation -> review).
+- Keep delegated scope narrow and explicit.
